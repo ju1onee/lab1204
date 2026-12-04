@@ -3,5 +3,5 @@ function setup() {
 }
 
 function draw() {
-  background(220);
+  background(200, 200, 255);
 }
