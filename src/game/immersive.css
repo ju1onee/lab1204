@@ -664,6 +664,8 @@ body {
 .drama-tv .drama-feedback {
   top: 50%;
   display: grid;
+  width: max-content;
+  max-width: calc(100% - 24px);
   gap: 6px;
   border-radius: 0;
   padding: 10px 16px 7px;
@@ -673,6 +675,12 @@ body {
 .drama-tv .drama-feedback span {
   color: #fff6ec;
   font-size: 13px;
+}
+.drama-tv .drama-feedback .drama-answer {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .drama-tv .drama-next {
   background: #261d2deb;

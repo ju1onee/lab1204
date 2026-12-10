@@ -57,6 +57,7 @@ function Round({
   next: () => void;
 }) {
   const quiz = questions[index];
+  const lineParts = quiz.line.split('____');
   const [draft, setDraft] = useState<string[]>(() => quiz.blanks.map(() => ''));
   const [remaining, setRemaining] = useState(questionDurationMs);
   const [countdown, setCountdown] = useState(countdownSeconds);
@@ -211,7 +212,7 @@ function Round({
               <strong>{Math.ceil(remaining / 1_000)}초</strong>
             </div>
             <p className="drama-line">
-              {quiz.line.split('____').map((text, n) => {
+              {lineParts.map((text, n) => {
                 const answer = quiz.blanks[n];
                 const length = answer ? Array.from(normalize(answer)).length : 0;
                 return (
@@ -262,6 +263,9 @@ function Round({
       {stage === 'feedback' && result && (
         <div className={`drama-feedback ${result}`} role="status">
           <strong>{feedback[result]}</strong>
+          <span className="drama-answer">
+            {lineParts.map((text, n) => text + (quiz.blanks[n] ?? '')).join('')}
+          </span>
         </div>
       )}
       {stage === 'next' && (

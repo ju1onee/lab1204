@@ -436,6 +436,9 @@ img {
   line-height: 1.49;
   z-index: 4;
 }
+.dialogue-line {
+  white-space: pre-wrap;
+}
 .speaker {
   position: absolute;
   top: -16px;
