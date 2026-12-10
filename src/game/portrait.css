@@ -1,0 +1,371 @@
+@media (max-width: 670px) and (orientation: portrait) {
+  .game-frame {
+    --portrait-height: 978;
+    aspect-ratio: 1280 / var(--portrait-height);
+  }
+  .game-stage {
+    height: calc(1px * var(--portrait-height));
+  }
+  .scene-content {
+    background: #2f2531;
+  }
+  .scene-background {
+    height: 720px;
+  }
+  .game-frame:is([data-scene='start'], [data-scene='streetPhone'], [data-scene='busPhone'], [data-scene='drama']) {
+    --portrait-height: 720;
+  }
+  .game-frame[data-scene='setup'] {
+    --portrait-height: 1430;
+  }
+  .game-frame[data-scene='wardrobe'] {
+    --portrait-height: 1010;
+  }
+  .game-frame[data-scene='camera'] {
+    --portrait-height: 1200;
+  }
+  .game-frame[data-scene='camera']:has(.photo-styles) {
+    --portrait-height: 1590;
+  }
+  .game-frame[data-scene='facebook'] {
+    --portrait-height: 1510;
+  }
+
+  .btn {
+    font-size: 38px;
+    padding: 20px 28px;
+    min-height: 91px;
+    border-radius: 17px;
+  }
+  .btn.small {
+    font-size: 31px;
+    padding: 15px 21px;
+    min-height: 81px;
+  }
+  .actions {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .home-control {
+    width: 95px;
+    height: 95px;
+    top: 25px;
+    right: 25px;
+  }
+  .home-control svg {
+    width: 44px;
+    height: 44px;
+  }
+  .title-copy {
+    left: 62px;
+    top: 108px;
+  }
+  .title-copy p {
+    font-size: 33px;
+  }
+  .title-date {
+    font-size: 24px;
+  }
+  .title-start {
+    min-width: 399px;
+    bottom: 35px;
+  }
+  .title-wash,
+  .setup-shade {
+    height: 720px;
+  }
+
+  .setup {
+    left: 44px;
+    top: 747px;
+    width: 1192px;
+    padding: 36px;
+    gap: 16px;
+  }
+  .setup h1 {
+    font-size: 52px;
+  }
+  .setup label,
+  .setup legend {
+    font-size: 38px;
+  }
+  .setup input {
+    font-size: 40px;
+    padding: 17px 22px;
+  }
+  .dialogue {
+    left: 35px;
+    bottom: 27px;
+    width: 1210px;
+    min-height: 193px;
+    font-size: 43px;
+    line-height: 1.4;
+    padding: 37px 72px 20px 30px;
+  }
+  .speaker {
+    font-size: 31px;
+    padding: 6px 15px;
+  }
+  .dialogue-next {
+    font-size: 25px;
+  }
+  .portrait-continue {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 68px;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .confirm-dialog {
+    width: 1110px;
+    padding: 45px 56px;
+  }
+  .confirm-dialog h2 {
+    font-size: 56px;
+  }
+  .confirm-dialog p {
+    font-size: 39px;
+  }
+
+  .wardrobe-actions {
+    left: 35px;
+    bottom: 26px;
+    width: 1210px;
+    min-height: 224px;
+    padding: 18px 25px;
+    display: grid;
+    justify-content: stretch;
+    gap: 14px;
+  }
+  .choice-chip {
+    font-size: 29px;
+    padding: 12px 17px;
+    border-radius: 32px;
+  }
+  .wardrobe-preview {
+    right: 11px;
+    width: 235px;
+    min-height: 255px;
+  }
+  .wardrobe-preview img {
+    height: 187px;
+  }
+  .scene-actions {
+    bottom: 78px;
+  }
+
+  .camera-control,
+  .photo-styles {
+    left: 35px;
+    right: auto;
+    width: 1210px;
+    padding: 22px 26px;
+  }
+  .camera-control {
+    top: 741px;
+  }
+  .camera-control h2 {
+    font-size: 52px;
+  }
+  .camera-status {
+    font-size: 34px;
+    margin: 10px 0 14px;
+  }
+  .camera-source {
+    gap: 9px;
+  }
+  .camera-control h3,
+  .photo-styles h3 {
+    font-size: 33px;
+    margin: 12px 0 8px;
+  }
+  .filter-grid {
+    grid-template-columns: repeat(9, 1fr);
+    gap: 7px;
+  }
+  .filter-btn {
+    min-height: 101px;
+    font-size: 27px;
+  }
+  .filter-btn img {
+    width: 80px;
+    height: 72px;
+  }
+  .tracking-note {
+    min-height: 45px;
+    font-size: 28px;
+  }
+  .photo-styles {
+    top: auto;
+    bottom: 28px;
+  }
+  .style-options {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .style-options button {
+    height: 150px;
+  }
+  .control-stack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .shutter {
+    width: 83px;
+    height: 83px;
+    bottom: 9px;
+  }
+
+  .facebook-phone {
+    left: 34px !important;
+    top: 742px !important;
+    width: 1212px !important;
+    height: 609px !important;
+    border-radius: 16px;
+  }
+  .portrait-phone-feed {
+    display: block;
+  }
+  .portrait-phone-feed .phone-control {
+    border-radius: 26px;
+  }
+  .portrait-phone-post {
+    position: absolute;
+    background: #f4f5fa;
+    color: #293850;
+    padding: 13px;
+    overflow: hidden;
+    font-size: 15px;
+  }
+  .portrait-phone-post p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  .portrait-phone-post img {
+    display: block;
+    width: 100%;
+    height: 236px;
+    object-fit: contain;
+    background: #ebe4ee;
+  }
+  .fb-illustrated,
+  .has-post .fb-illustrated {
+    flex-basis: auto;
+    background: #e8ecf2;
+  }
+  .fb-header {
+    display: flex;
+    height: 87px;
+    padding: 0 28px;
+  }
+  .fb-header strong {
+    font-size: 51px;
+  }
+  .fb-header span {
+    font-size: 26px;
+  }
+  .fb-compose {
+    position: static;
+    width: calc(100% - 34px) !important;
+    height: 74px !important;
+    background: #fafdff;
+    border: 1px solid #bccee5;
+    margin: 13px 17px 4px;
+    font-size: 34px;
+  }
+  .fb-compose span {
+    position: static;
+    clip-path: none;
+  }
+  .fb-scroll {
+    padding: 14px;
+  }
+  .feed-post {
+    padding: 19px;
+    margin-bottom: 13px;
+    font-size: 35px;
+  }
+  .feed-post header small {
+    font-size: 25px;
+  }
+  .feed-avatar,
+  .profile-img {
+    width: 62px;
+    height: 62px;
+  }
+  .feed-actions button,
+  .likes-count,
+  .feed-comments {
+    font-size: 29px;
+  }
+  .post-photo {
+    height: 183px;
+  }
+  .compose {
+    width: 1140px;
+    padding: 31px;
+  }
+  .compose h2 {
+    font-size: 50px;
+  }
+  .compose textarea {
+    font-size: 37px;
+    padding: 17px;
+    min-height: 177px;
+  }
+  .attachment {
+    font-size: 32px;
+  }
+  .attachment img {
+    width: 77px;
+    height: 66px;
+  }
+  .social-next {
+    right: 50px;
+    bottom: 35px;
+  }
+
+  .tv-invite {
+    height: 300px !important;
+  }
+  .tv-invite h1 {
+    font-size: 36px;
+  }
+  .drama-image {
+    height: 720px;
+  }
+  .drama-gradient {
+    height: 720px;
+  }
+  .drama-number {
+    font-size: 34px;
+  }
+  .drama-caption {
+    left: 35px;
+    right: 35px;
+    bottom: 39px;
+  }
+  .drama-caption p {
+    font:
+      bold 42px/1.4 'Malgun Gothic',
+      sans-serif;
+  }
+  .drama-options {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .drama-options .btn {
+    min-height: 96px;
+    font-size: 34px;
+  }
+  .drama-result {
+    font-size: 32px;
+    min-height: 94px;
+  }
+  .ending h1 {
+    font-size: 69px;
+  }
+  .ending .actions {
+    width: 1130px;
+  }
+}

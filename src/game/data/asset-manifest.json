@@ -1,0 +1,406 @@
+{
+  "intro": {
+    "source": "인트로_아웃트로/인트로 배경1_2026년 방.png",
+    "file": "intro.webp"
+  },
+  "past": {
+    "source": "인트로_아웃트로/인트로 배경2_2016년 방.png",
+    "file": "past.webp"
+  },
+  "street": {
+    "source": "트로/전환 배경1_롯데리아(수정).png",
+    "file": "street.webp"
+  },
+  "streetPhone": {
+    "source": "트로/전환 배경2_핸드폰(수정).png",
+    "file": "streetPhone.webp"
+  },
+  "bus": {
+    "source": "트로/전환 배경3_버스(수정).png",
+    "file": "bus.webp"
+  },
+  "busPhone": {
+    "source": "트로/전환 배경3_버스 핸드폰(수정).png",
+    "file": "busPhone.webp"
+  },
+  "living": {
+    "source": "트로/전환 배경5_거실(수정).png",
+    "file": "living.webp"
+  },
+  "outro": {
+    "source": "인트로_아웃트로/아웃트로 배경1_2026년 방.png",
+    "file": "outro.webp"
+  },
+  "diary": {
+    "source": "트로/아웃트로 배경2_다이어리(수정).png",
+    "file": "diary.webp"
+  },
+  "closetMale": {
+    "source": "옷게임/옷게임 배경1_옷방(남).png",
+    "file": "closetMale.webp"
+  },
+  "closetFemale": {
+    "source": "옷게임/옷게임 배경1_옷방(여).png",
+    "file": "closetFemale.webp"
+  },
+  "wardrobeMale": {
+    "source": "옷게임/옷게임 배경2_옷방(남).png",
+    "file": "wardrobeMale.webp"
+  },
+  "emptyMale": {
+    "source": "옷게임/옷게임_빈옷장(남).png",
+    "file": "emptyMale.webp"
+  },
+  "wardrobeFemale": {
+    "source": "옷게임/옷게임_빈옷장(여).png",
+    "file": "wardrobeFemale.webp"
+  },
+  "mannequinMale": {
+    "source": "옷입히기/옷입히기 배경 남.png",
+    "file": "mannequinMale.webp"
+  },
+  "mannequinFemale": {
+    "source": "옷입히기/옷입히기 배경 여.png",
+    "file": "mannequinFemale.webp"
+  },
+  "camera": {
+    "source": "사진/사진게임.png",
+    "file": "camera.webp"
+  },
+  "facebook": {
+    "source": "페이스북/페이스북게임.png",
+    "file": "facebook.webp"
+  },
+  "shutter": {
+    "source": "웹캠_페이스북/스노우 하얀버튼.png",
+    "file": "shutter.webp"
+  },
+  "stripeTee": {
+    "source": "옷게임/옷_남자/[남]stripe tshirt.png",
+    "file": "stripeTee.webp"
+  },
+  "raglan": {
+    "source": "옷입히기/나그랑티.png",
+    "file": "raglan.webp"
+  },
+  "plaid": {
+    "source": "옷입히기/체크셔츠.png",
+    "file": "plaid.webp"
+  },
+  "hoodie": {
+    "source": "옷입히기/트레셔 후드티.png",
+    "file": "hoodie.webp"
+  },
+  "redJersey": {
+    "source": "옷입히기/빨간저지.png",
+    "file": "redJersey.webp"
+  },
+  "sukajan": {
+    "source": "옷게임/옷_남자/[남]sukajan.png",
+    "file": "sukajan.webp"
+  },
+  "jogger": {
+    "source": "옷게임/옷_남자/[남]jogger pants.png",
+    "file": "jogger.webp"
+  },
+  "denimMale": {
+    "source": "옷게임/옷_남자/[남]rollup pants men.png",
+    "file": "denimMale.webp"
+  },
+  "stripeLong": {
+    "source": "옷입히기/줄무늬티.png",
+    "file": "stripeLong.webp"
+  },
+  "cropTee": {
+    "source": "옷게임/옷_여자/[여]crop tshrit.png",
+    "file": "cropTee.webp"
+  },
+  "kirsh": {
+    "source": "옷입히기/키르시 맨투맨.png",
+    "file": "kirsh.webp"
+  },
+  "turtleneck": {
+    "source": "옷입히기/줄무늬 목폴라.png",
+    "file": "turtleneck.webp"
+  },
+  "offshoulder": {
+    "source": "옷게임/옷_여자/[여]offshoulder.png",
+    "file": "offshoulder.webp"
+  },
+  "dress": {
+    "source": "옷입히기/체크원피스.png",
+    "file": "dress.webp"
+  },
+  "denimSkirt": {
+    "source": "옷입히기/청치마.png",
+    "file": "denimSkirt.webp"
+  },
+  "pinkTennis": {
+    "source": "옷입히기/핑크 테니스스커트.png",
+    "file": "pinkTennis.webp"
+  },
+  "whiteTennis": {
+    "source": "옷게임/옷_여자/[여]tennis skirt.png",
+    "file": "whiteTennis.webp"
+  },
+  "denimShorts": {
+    "source": "옷입히기/롤업 청반바지.png",
+    "file": "denimShorts.webp"
+  },
+  "denimFemale": {
+    "source": "옷게임/옷_여자/[여]rollup pants women.png",
+    "file": "denimFemale.webp"
+  },
+  "ripped": {
+    "source": "옷입히기/destroyed pants.png",
+    "file": "ripped.webp"
+  },
+  "dolphin": {
+    "source": "옷입히기/검정 돌핀팬츠.png",
+    "file": "dolphin.webp"
+  },
+  "leggings": {
+    "source": "옷입히기/줄무늬 레깅스.png",
+    "file": "leggings.webp"
+  },
+  "rabbit": {
+    "source": "웹캠_페이스북/토끼 필터.png",
+    "file": "rabbit.webp"
+  },
+  "bear": {
+    "source": "웹캠_페이스북/곰돌이 필터.png",
+    "file": "bear.webp"
+  },
+  "fox": {
+    "source": "웹캠_페이스북/여우 필터.png",
+    "file": "fox.webp"
+  },
+  "pinkMouse": {
+    "source": "웹캠_페이스북/핑크 쥐.png",
+    "file": "pinkMouse.webp"
+  },
+  "purpleMouse": {
+    "source": "웹캠_페이스북/보라 쥐.png",
+    "file": "purpleMouse.webp"
+  },
+  "cat": {
+    "source": "웹캠_페이스북/피흘리는 고양이.png",
+    "file": "cat.webp"
+  },
+  "cucumber": {
+    "source": "웹캠_페이스북/오이 마스크팩.png",
+    "file": "cucumber.webp"
+  },
+  "mask": {
+    "source": "웹캠_페이스북/일반 마스크팩.png",
+    "file": "mask.webp"
+  },
+  "style1": {
+    "source": "웹캠_페이스북/필터1.jpg",
+    "file": "style1.webp"
+  },
+  "style2": {
+    "source": "웹캠_페이스북/필터2.jpg",
+    "file": "style2.webp"
+  },
+  "style3": {
+    "source": "웹캠_페이스북/필터3.jpg",
+    "file": "style3.webp"
+  },
+  "style4": {
+    "source": "웹캠_페이스북/필터4.jpg",
+    "file": "style4.webp"
+  },
+  "style5": {
+    "source": "웹캠_페이스북/필터5.jpg",
+    "file": "style5.webp"
+  },
+  "drama1": {
+    "source": "드라마 사진/[태양의 후예] 사과할까요 고백할까요.png",
+    "file": "drama1.webp"
+  },
+  "dramaAudio1": {
+    "source": "드라마 bgm/[태양의후예] 사과할까요 고백할까요.mp3",
+    "file": "dramaAudio1.mp3"
+  },
+  "drama2": {
+    "source": "드라마 사진/[태양의 후예] 의사면 남친 없겠네요 바빠서.. 군인이면 여친 없겠네요 빡세서....png",
+    "file": "drama2.webp"
+  },
+  "dramaAudio2": {
+    "source": "드라마 bgm/[태양의 후예] 의사면 남친 없겠네요 바빠서.. 군인이면 여친 없겠네요 빡세서....mp3",
+    "file": "dramaAudio2.mp3"
+  },
+  "drama3": {
+    "source": "드라마 사진/[태양의 후예] 작전상 후퇴라고 말해. 기다리라고 말해. 무슨 수를 쓰든 다시 오겠다고 말해...png",
+    "file": "drama3.webp"
+  },
+  "dramaAudio3": {
+    "source": "드라마 bgm/[태양의 후예] 작전상 후퇴라고 말해. 기다리라고 말해. 무슨 수를 쓰든 다시 오겠다고 말해...mp3",
+    "file": "dramaAudio3.mp3"
+  },
+  "drama4": {
+    "source": "드라마 사진/[도깨비]날이 좋아서, 날이 좋지 않아서, 날이 적당해서 모든 날이 좋았다..png",
+    "file": "drama4.webp"
+  },
+  "dramaAudio4": {
+    "source": "드라마 bgm/[도깨비] 날이 좋아서, 날이 좋지 않아서, 날이 적당해서 모든 날이 좋았다..mp3",
+    "file": "dramaAudio4.mp3"
+  },
+  "drama5": {
+    "source": "드라마 사진/[도깨비]저 시집갈게요 아저씨한테. 전 암만 생각해도 아저씨가 도깨비 맞는 것 같거든요. 사랑해요.png",
+    "file": "drama5.webp"
+  },
+  "dramaAudio5": {
+    "source": "드라마 bgm/[도깨비] 저 시집갈게요 아저씨한테. 전 암만 생각해도 아저씨가 도깨비 맞는 것 같거든요. 사랑해요.mp3",
+    "file": "dramaAudio5.mp3"
+  },
+  "dramaConfess": {
+    "source": "드라마/태후_사과고백.mp4",
+    "file": "dramaConfess.mp4"
+  },
+  "dramaBusy": {
+    "source": "드라마/태후_빡세서.mp4",
+    "file": "dramaBusy.mp4"
+  },
+  "dramaEveryDay": {
+    "source": "드라마/도깨비_모든날.mp4",
+    "file": "dramaEveryDay.mp4"
+  },
+  "dramaLove": {
+    "source": "드라마/도깨비_사랑해요.mp4",
+    "file": "dramaLove.mp4"
+  },
+  "music1": {
+    "source": "게임 전체 bgm/TWICE (트와이스) - Cheer Up Piano Cover.mp3",
+    "file": "music1.mp3"
+  },
+  "music2": {
+    "source": "게임 전체 bgm/TWICE (트와이스) - TT Piano Cover.mp3",
+    "file": "music2.mp3"
+  },
+  "music3": {
+    "source": "게임 전체 bgm/TWICE (트와이스) - SIGNAL Piano Cover.mp3",
+    "file": "music3.mp3"
+  },
+  "music4": {
+    "source": "게임 전체 bgm/TWICE (트와이스) - OOH-AAH하게 (우아하게) Piano Cover.mp3",
+    "file": "music4.mp3"
+  },
+  "introDecember": {
+    "source": "트로/인트로 배경1_2026년 방(수정).png",
+    "file": "introDecember.webp"
+  },
+  "introDay": {
+    "source": "트로/인트로 배경1_2026년 방(낮).png",
+    "file": "introDay.webp"
+  },
+  "pastRoomFemale": {
+    "source": "트로/인트로 배경2_2016년 방(여).png",
+    "file": "pastRoomFemale.webp"
+  },
+  "pastRoomMale": {
+    "source": "트로/인트로 배경2_2016년 방(남).png",
+    "file": "pastRoomMale.webp"
+  },
+  "pastDecember": {
+    "source": "인트로_아웃트로/인트로 배경2_2016년 방.png",
+    "file": "pastDecember.webp"
+  },
+  "outroDecember": {
+    "source": "트로/아웃트로 배경1_2026년 방(수정).png",
+    "file": "outroDecember.webp"
+  },
+  "rackMale": {
+    "source": "옷입히기/옷게임 배경1_옷방(남).png",
+    "file": "rackMale.webp"
+  },
+  "rackFemale": {
+    "source": "옷입히기/옷게임 배경1_옷방(여).png",
+    "file": "rackFemale.webp"
+  },
+  "wardrobeFemaleFilled": {
+    "source": "옷게임/옷게임 배경2_옷방(여).png",
+    "file": "wardrobeFemaleFilled.webp"
+  },
+  "calendarFace": {
+    "source": "2016 DECEMBER calendar grid",
+    "file": "december2016-calendar-face.svg"
+  },
+  "pastDecemberAppointment": {
+    "source": "pastDecember.webp (calendar appointment edit)",
+    "file": "pastDecemberAppointment.webp"
+  },
+  "titleRoom": {
+    "source": "pastDecemberAppointment.webp (title edit without the desk calendar)",
+    "file": "titleRoom.webp"
+  },
+  "oliveBomber": {
+    "source": "옷게임/옷_남자/남성용 올리브 카키 MA-1 봄버 재킷.png",
+    "file": "oliveBomber.webp"
+  },
+  "cableKnit": {
+    "source": "옷게임/옷_남자/라이트 그레이 케이블 니트 스웨터.png",
+    "file": "cableKnit.webp"
+  },
+  "colorblockKnit": {
+    "source": "옷게임/옷_남자/그레이 아이보리 네이비 컬러블록 니트.png",
+    "file": "colorblockKnit.webp"
+  },
+  "charcoalBomber": {
+    "source": "옷게임/옷_남자/다크 차콜 봄버 재킷 단독 컷.png",
+    "file": "charcoalBomber.webp"
+  },
+  "tiedJeans": {
+    "source": "옷게임/옷_남자/레드 블랙 체크 셔츠를 두른 청바지 (1).png",
+    "file": "tiedJeans.webp"
+  },
+  "blackRippedJeans": {
+    "source": "옷게임/옷_남자/무릎 찢김 디테일 블랙 스키니진.png",
+    "file": "blackRippedJeans.webp"
+  },
+  "plaidPants": {
+    "source": "옷게임/옷_남자/블랙 그레이 체크 팬츠 제품컷.png",
+    "file": "plaidPants.webp"
+  },
+  "giraffeSuit": {
+    "source": "옷게임/옷_남자/주황빛 기린 후드 우주복.png",
+    "file": "giraffeSuit.webp"
+  },
+  "dinosaurSuit": {
+    "source": "옷게임/옷_남자/초록 공룡 후드 올인원.png",
+    "file": "dinosaurSuit.webp"
+  },
+  "tweedSkirt": {
+    "source": "옷게임/옷_여자/더블 버튼 그레이 트위드 미니 스커트.png",
+    "file": "tweedSkirt.webp"
+  },
+  "burgundyBowBlouse": {
+    "source": "옷게임/옷_여자/버건디 리본 포인트 화이트 블라우스.png",
+    "file": "burgundyBowBlouse.webp"
+  },
+  "burgundySkirt": {
+    "source": "옷게임/옷_여자/버건디 플레어 스커트 정면 제품컷.png",
+    "file": "burgundySkirt.webp"
+  },
+  "floralBowBlouse": {
+    "source": "옷게임/옷_여자/복고풍 핑크 플로럴 리본 블라우스.png",
+    "file": "floralBowBlouse.webp"
+  },
+  "tweedVestBlouse": {
+    "source": "옷게임/옷_여자/체크 트위드 베스트와 리본 블라우스.png",
+    "file": "tweedVestBlouse.webp"
+  },
+  "birdSound": {
+    "source": "효과음/새소리 효과음.mp4",
+    "file": "birdSound.mp4"
+  },
+  "rackDressedMale": {
+    "source": "rackMale.webp (hanger-free revision)",
+    "file": "rackDressedMale.webp"
+  },
+  "rackDressedFemale": {
+    "source": "rackFemale.webp (hanger-free revision)",
+    "file": "rackDressedFemale.webp"
+  }
+}

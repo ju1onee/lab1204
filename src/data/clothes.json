@@ -1,0 +1,159 @@
+{
+  "top": [
+    {
+      "id": "sweat",
+      "name": "오버핏 맨투맨",
+      "score": 19,
+      "image": "assets/clothes/sweat.svg",
+      "thumb": "assets/clothes/sweat-thumb.svg"
+    },
+    {
+      "id": "hood",
+      "name": "후드티",
+      "score": 15,
+      "image": "assets/clothes/hood.svg",
+      "thumb": "assets/clothes/hood-thumb.svg"
+    },
+    {
+      "id": "stripe",
+      "name": "스트라이프 티셔츠",
+      "score": 16,
+      "image": "assets/clothes/stripe.svg",
+      "thumb": "assets/clothes/stripe-thumb.svg"
+    },
+    {
+      "id": "check",
+      "name": "체크 셔츠",
+      "score": 18,
+      "image": "assets/clothes/check.svg",
+      "thumb": "assets/clothes/check-thumb.svg"
+    },
+    {
+      "id": "blouse",
+      "name": "블라우스",
+      "score": 14,
+      "image": "assets/clothes/blouse.svg",
+      "thumb": "assets/clothes/blouse-thumb.svg"
+    }
+  ],
+  "bottom": [
+    {
+      "id": "skinny",
+      "name": "스키니진",
+      "score": 18,
+      "image": "assets/clothes/skinny.svg",
+      "thumb": "assets/clothes/skinny-thumb.svg"
+    },
+    {
+      "id": "tennis",
+      "name": "테니스스커트",
+      "score": 19,
+      "image": "assets/clothes/tennis.svg",
+      "thumb": "assets/clothes/tennis-thumb.svg"
+    },
+    {
+      "id": "ripped",
+      "name": "디스트로이드진",
+      "score": 17,
+      "image": "assets/clothes/ripped.svg",
+      "thumb": "assets/clothes/ripped-thumb.svg"
+    },
+    {
+      "id": "cuff",
+      "name": "롤업 데님",
+      "score": 16,
+      "image": "assets/clothes/cuff.svg",
+      "thumb": "assets/clothes/cuff-thumb.svg"
+    },
+    {
+      "id": "track",
+      "name": "트레이닝 바지",
+      "score": 14,
+      "image": "assets/clothes/track.svg",
+      "thumb": "assets/clothes/track-thumb.svg"
+    }
+  ],
+  "outer": [
+    {
+      "id": "bomber",
+      "name": "항공점퍼",
+      "score": 19,
+      "image": "assets/clothes/bomber.svg",
+      "thumb": "assets/clothes/bomber-thumb.svg"
+    },
+    {
+      "id": "denim",
+      "name": "데님 재킷",
+      "score": 18,
+      "image": "assets/clothes/denim.svg",
+      "thumb": "assets/clothes/denim-thumb.svg"
+    },
+    {
+      "id": "cardigan",
+      "name": "오버핏 가디건",
+      "score": 16,
+      "image": "assets/clothes/cardigan.svg",
+      "thumb": "assets/clothes/cardigan-thumb.svg"
+    }
+  ],
+  "shoes": [
+    {
+      "id": "white",
+      "name": "흰색 스니커즈",
+      "score": 19,
+      "image": "assets/clothes/white.svg",
+      "thumb": "assets/clothes/white-thumb.svg"
+    },
+    {
+      "id": "canvas",
+      "name": "캔버스화",
+      "score": 17,
+      "image": "assets/clothes/canvas.svg",
+      "thumb": "assets/clothes/canvas-thumb.svg"
+    },
+    {
+      "id": "running",
+      "name": "운동화",
+      "score": 16,
+      "image": "assets/clothes/running.svg",
+      "thumb": "assets/clothes/running-thumb.svg"
+    }
+  ],
+  "accessory": [
+    {
+      "id": "choker",
+      "name": "초커",
+      "score": 19,
+      "image": "assets/clothes/choker.svg",
+      "thumb": "assets/clothes/choker-thumb.svg"
+    },
+    {
+      "id": "cap",
+      "name": "볼캡",
+      "score": 19,
+      "image": "assets/clothes/cap.svg",
+      "thumb": "assets/clothes/cap-thumb.svg"
+    },
+    {
+      "id": "tote",
+      "name": "에코백",
+      "score": 18,
+      "image": "assets/clothes/tote.svg",
+      "thumb": "assets/clothes/tote-thumb.svg"
+    },
+    {
+      "id": "backpack",
+      "name": "백팩",
+      "score": 17,
+      "image": "assets/clothes/backpack.svg",
+      "thumb": "assets/clothes/backpack-thumb.svg"
+    },
+    {
+      "id": "glasses",
+      "name": "안경",
+      "score": 16,
+      "image": "assets/clothes/glasses.svg",
+      "thumb": "assets/clothes/glasses-thumb.svg"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "number": 1,
+    "image": "assets/drama/scene-1.svg",
+    "situation": "해 질 무렵, 파견지의 진료소 앞",
+    "line": "내일 이 시간에 다시 만나면, 그땐 같이 ___을 봐요.",
+    "answers": [
+      "노을",
+      "저녁노을"
+    ],
+    "seconds": 15
+  },
+  {
+    "number": 2,
+    "image": "assets/drama/scene-2.svg",
+    "situation": "의료 물자가 도착한 아침",
+    "line": "상자를 열기 전에 제일 먼저 ___부터 확인해요.",
+    "answers": [
+      "유통기한",
+      "사용기한"
+    ],
+    "seconds": 15
+  },
+  {
+    "number": 3,
+    "image": "assets/drama/scene-3.svg",
+    "situation": "무전기가 울리는 언덕",
+    "line": "서로 멀리 있어도 ___가 닿으면 찾을 수 있어요.",
+    "answers": [
+      "신호",
+      "무전 신호",
+      "무전"
+    ],
+    "seconds": 15
+  },
+  {
+    "number": 4,
+    "image": "assets/drama/scene-4.svg",
+    "situation": "작은 카페에 잠깐 들른 두 사람",
+    "line": "오늘만큼은 작전 얘기 말고 ___ 한 잔 어때요?",
+    "answers": [
+      "커피",
+      "아메리카노"
+    ],
+    "seconds": 15
+  },
+  {
+    "number": 5,
+    "image": "assets/drama/scene-5.svg",
+    "situation": "다시 만난 두 사람이 약속하는 순간",
+    "line": "늦어도 괜찮아요. 여기서 ___게요.",
+    "answers": [
+      "기다릴",
+      "기다리고 있을",
+      "기다릴게요"
+    ],
+    "seconds": 15
+  }
+]
