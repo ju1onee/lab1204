@@ -389,7 +389,9 @@ img {
   margin: 2px 0 10px;
 }
 .setup h1 {
-  font-size: 29px;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 .setup label,
