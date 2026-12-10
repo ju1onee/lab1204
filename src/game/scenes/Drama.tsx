@@ -24,6 +24,7 @@ export function previousDrama(progress: DramaProgress): DramaProgress | undefine
 }
 
 const feedback = { correct: '정답', wrong: '오답', timeout: '시간 초과' };
+const questionDurationMs = 30_000;
 const feedbackDurationMs = 2_000;
 const countdownSeconds = 3;
 const videoEndFadeSeconds = 1.15;
@@ -56,12 +57,11 @@ function Round({
   next: () => void;
 }) {
   const quiz = questions[index];
-  const duration = quiz.blanks.length === 2 ? 25_000 : 15_000;
   const [draft, setDraft] = useState<string[]>(() => quiz.blanks.map(() => ''));
-  const [remaining, setRemaining] = useState(duration);
+  const [remaining, setRemaining] = useState(questionDurationMs);
   const [countdown, setCountdown] = useState(countdownSeconds);
   const [playbackIssue, setPlaybackIssue] = useState<PlaybackIssue>();
-  const timeLeft = useRef(duration);
+  const timeLeft = useRef(questionDurationMs);
   const deadline = useRef(0);
   const fields = useRef<(HTMLInputElement | null)[]>([]);
   const composition = useRef(false);
@@ -70,8 +70,8 @@ function Round({
   useEffect(() => {
     if (!active || stage !== 'question') return;
     if (!timeLeft.current) {
-      timeLeft.current = duration;
-      setRemaining(duration);
+      timeLeft.current = questionDurationMs;
+      setRemaining(questionDurationMs);
     }
     if (video.current?.readyState) video.current.currentTime = 0;
     deadline.current = performance.now() + timeLeft.current;
@@ -88,7 +88,7 @@ function Round({
       timeLeft.current = Math.max(0, deadline.current - performance.now());
       clearInterval(timer);
     };
-  }, [active, stage, grade, duration]);
+  }, [active, stage, grade]);
 
   useEffect(() => {
     if (!active || stage !== 'feedback') return;
@@ -207,7 +207,7 @@ function Round({
           <form className="drama-caption drama-typed" onSubmit={submit}>
             <div className="drama-clock">
               <span>남은 시간</span>
-              <progress aria-label="남은 시간" value={remaining} max={duration} />
+              <progress aria-label="남은 시간" value={remaining} max={questionDurationMs} />
               <strong>{Math.ceil(remaining / 1_000)}초</strong>
             </div>
             <p className="drama-line">

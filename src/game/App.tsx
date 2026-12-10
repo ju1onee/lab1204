@@ -150,7 +150,7 @@ function Story({
     ? (male ? 'pastRoomMale' : 'pastRoomFemale')
     : step.art || (male ? 'closetMale' : 'closetFemale');
   const focus =
-    id === 'past' && line === 3
+    id === 'past' && (line === 3 || line === 4)
       ? 'calendar'
       : id === 'outro' && (line >= 2 || unlocked)
         ? 'diary'

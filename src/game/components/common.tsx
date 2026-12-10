@@ -131,7 +131,7 @@ export function Dialogue({
   }
   useEffect(() => {
     function key(event: KeyboardEvent) {
-      if (event.repeat || !active || event.defaultPrevented ||
+      if (event.repeat || event.isComposing || !active || event.defaultPrevented ||
           event.ctrlKey || event.altKey || event.metaKey ||
           (event.target instanceof Element &&
             event.target.closest('input,textarea,select,[contenteditable],[role=dialog]'))) return;
@@ -143,8 +143,9 @@ export function Dialogue({
         onLine?.(previous);
         return;
       }
-      if (!current || (event.key !== 'ArrowRight' &&
-          (event.code !== 'Space' || (event.target instanceof Element && event.target.closest('button'))))) return;
+      const advanceKey = event.key === 'Enter' || event.code === 'Space';
+      const focusedControl = event.target instanceof Element && event.target.closest('button,a[href]');
+      if (!current || (event.key !== 'ArrowRight' && (!advanceKey || focusedControl))) return;
       event.preventDefault();
       advance();
     }

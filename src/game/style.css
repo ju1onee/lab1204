@@ -373,9 +373,9 @@ img {
 }
 .setup {
   position: absolute;
-  left: 393px;
+  left: 366px;
   top: 161px;
-  width: 494px;
+  width: 548px;
   display: grid;
   gap: 12px;
   padding: 29px;
@@ -390,6 +390,7 @@ img {
 }
 .setup h1 {
   font-size: 29px;
+  white-space: nowrap;
 }
 .setup label,
 .setup legend {
