@@ -222,6 +222,7 @@ export function App() {
   const [cameraShot, setCameraShot] = useState<CameraShot>();
   const [confirm, setConfirm] = useState(false);
   const [phase, setPhase] = useState<{ step: 'out' | 'hold' | 'in'; duration?: number; eyelids?: boolean }>();
+  const sceneContent = useRef<HTMLDivElement>(null);
   const blocked = useRef(false);
   const history = useRef<Scene[]>([]);
   const lines = useRef<Partial<Record<keyof typeof dialogue, number>>>({});
@@ -285,11 +286,20 @@ export function App() {
     entrySound.current = undefined;
   }, [scene, active, audio]);
   useEffect(() => {
-    function previous(event: KeyboardEvent) {
-      if (event.key !== 'ArrowLeft' || !active || event.defaultPrevented || event.repeat || event.isComposing ||
+    function navigateWithKeyboard(event: KeyboardEvent) {
+      if ((event.key !== 'Enter' && event.key !== 'ArrowLeft') || !active || event.defaultPrevented || event.repeat || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const target = event.target;
       if (target instanceof Element && target.closest('[role="dialog"],[contenteditable],select,input[type="range"]')) return;
+      if (event.key === 'Enter') {
+        if (target instanceof Element && target.closest('button,a[href],input,textarea')) return;
+        const nextButton = sceneContent.current?.querySelector<HTMLButtonElement>('button[data-enter-next]:not(:disabled)');
+        if (nextButton) {
+          event.preventDefault();
+          nextButton.click();
+        }
+        return;
+      }
       if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && target.selectionEnd) return;
       if (scene === 'drama') {
         const earlier = previousDrama(drama);
@@ -304,8 +314,8 @@ export function App() {
         back();
       }
     }
-    window.addEventListener('keydown', previous);
-    return () => window.removeEventListener('keydown', previous);
+    window.addEventListener('keydown', navigateWithKeyboard);
+    return () => window.removeEventListener('keydown', navigateWithKeyboard);
   });
   let content;
   if (scene in storyScenes) {
@@ -331,6 +341,8 @@ export function App() {
             </section>
             <button
               className="btn primary title-start"
+              aria-keyshortcuts="Enter"
+              data-enter-next
               onClick={() => {
                 audio.start();
                 go('setup');
@@ -482,6 +494,7 @@ export function App() {
           className="scene-content"
           key={scene}
           inert={!active}
+          ref={sceneContent}
         >
           {content}
         </div>

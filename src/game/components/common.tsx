@@ -79,7 +79,9 @@ export function Hotspot({
       }}
       onBlur={() => onHover?.(false)}
       aria-label={label}
+      aria-keyshortcuts="Enter"
       title={label}
+      data-enter-next
       data-hint={showHint || undefined}
       data-icon={icon || undefined}
     >
