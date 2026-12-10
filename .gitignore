@@ -157,3 +157,4 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 # Runtime posts shared between players
 .local-data/
+.wrangler/

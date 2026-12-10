@@ -1,0 +1,11 @@
+name = "back-to-2016-timeline"
+main = "timeline.js"
+compatibility_date = "2026-12-10"
+
+[vars]
+GAME_ORIGIN = "https://ju1onee.github.io"
+
+[[d1_databases]]
+binding = "TIMELINE_DB"
+database_name = "back-to-2016-timeline"
+database_id = "d4a020d1-7146-489e-83bb-a823c67cd189"

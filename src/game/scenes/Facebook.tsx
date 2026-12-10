@@ -3,6 +3,7 @@ import { Background, PhoneControl } from '../components/common';
 import { asset } from '../data/assets';
 import { box, layout, WORLD_HEIGHT, WORLD_WIDTH } from '../data/layout';
 import { friendPosts, reactions, suggestions } from '../data/story';
+import { interactionsPath, timelinePath, viewerPattern } from '../data/timeline';
 
 export type Comment = { id?: string; name: string; text: string };
 type Engagement = { likes: number; liked: boolean; comments: Comment[] };
@@ -14,6 +15,12 @@ export type SocialRecord = {
 type TimelinePost = { id: string; name: string; text: string; photo: string };
 type Timeline = { posts: TimelinePost[]; interactions: Record<string, Engagement> };
 const noEngagement: Engagement = { likes: 0, liked: false, comments: [] };
+const pagesTimelineOrigin = location.origin === 'https://ju1onee.github.io' && location.pathname.startsWith('/lab1204/')
+  ? 'https://back-to-2016-timeline.2016-time-slip.workers.dev'
+  : '';
+const timelineOrigin = (import.meta.env.VITE_TIMELINE_API_ORIGIN || pagesTimelineOrigin).replace(/\/+$/, '');
+const timelineUrl = timelineOrigin + timelinePath;
+const interactionsUrl = timelineOrigin + interactionsPath;
 let browserViewer = '';
 
 function viewerId() {
@@ -23,7 +30,7 @@ function viewerId() {
     (byte) => byte.toString(16).padStart(2, '0')).join('');
   try {
     const saved = localStorage.getItem(key);
-    if (saved && /^[a-f0-9]{32}$/.test(saved)) browserViewer = saved;
+    if (saved && viewerPattern.test(saved)) browserViewer = saved;
     else localStorage.setItem(key, browserViewer);
   } catch {
     // Keep a stable identifier for this game session if browser storage is disabled.
@@ -176,6 +183,7 @@ export function Facebook({
   const [draft, setDraft] = useState('');
   const [viewer] = useState(viewerId);
   const [timeline, setTimeline] = useState<TimelinePost[]>([]);
+  const [feedError, setFeedError] = useState(false);
   const [interactions, setInteractions] = useState<Record<string, Engagement>>({});
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState('');
@@ -201,18 +209,22 @@ export function Facebook({
 
   useEffect(() => {
     const load = new AbortController();
-    void fetch('/api/timeline?viewer=' + viewer, { signal: load.signal })
+    void fetch(timelineUrl + '?viewer=' + viewer, { signal: load.signal })
       .then(async (response) => {
-        if (!response.ok) return;
+        if (!response.ok) throw new Error('뉴스피드를 불러오지 못했어요.');
         const records: Timeline = await response.json();
-        if (!Array.isArray(records.posts)) return;
+        if (load.signal.aborted) return;
+        if (!Array.isArray(records.posts)) throw new Error('뉴스피드 형식이 올바르지 않아요.');
+        setFeedError(false);
         setTimeline(records.posts);
         setInteractions((current) => ({
           ...records.interactions,
           ...Object.fromEntries(Object.entries(current).filter(([id]) => updatedInteractions.current.has(id))),
         }));
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!load.signal.aborted) setFeedError(true);
+      });
     return () => {
       load.abort();
       request.current?.abort();
@@ -231,7 +243,7 @@ export function Facebook({
           update({ privateActivity });
           return;
         }
-        const response = await fetch('/api/timeline/interactions', {
+        const response = await fetch(interactionsUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id, viewer, name, ...reaction }),
@@ -265,7 +277,7 @@ export function Facebook({
     try {
       const attachment = await compactPhoto(photo);
       if (attempt.signal.aborted) return;
-      const response = await fetch('/api/timeline', {
+      const response = await fetch(timelineUrl, {
         method: 'POST',
         signal: attempt.signal,
         headers: { 'Content-Type': 'application/json' },
@@ -337,6 +349,7 @@ export function Facebook({
           )}
         </header>
         <div className="fb-scroll" ref={feed}>
+          {feedError && <p className="feed-error" role="status">공유 게시물을 불러오지 못했어요.</p>}
           {post.text && (
             <div className="new-post">
               <FeedPost
