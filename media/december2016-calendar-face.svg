@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="620" viewBox="0 0 820 620"><defs><linearGradient id="paper" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#ffedcd"/><stop offset="1" stop-color="#eac6a7"/></linearGradient></defs><rect width="820" height="620" fill="url(#paper)"/><rect x="9" y="9" width="802" height="602" fill="none" stroke="#c6a082" opacity=".62" stroke-width="2"/><g font-family="Georgia, Malgun Gothic, sans-serif" text-anchor="middle" font-weight="700"><text x="240" y="126" font-size="119" fill="#32251f">2016</text><text x="628" y="110" font-size="40" fill="#32251f">DECEMBER</text><text x="82" y="197" font-size="25" fill="#9b3d3f">SUN</text><text x="191" y="197" font-size="25" fill="#392c29">MON</text><text x="300" y="197" font-size="25" fill="#392c29">TUE</text><text x="409" y="197" font-size="25" fill="#392c29">WED</text><text x="518" y="197" font-size="25" fill="#392c29">THU</text><text x="627" y="197" font-size="25" fill="#392c29">FRI</text><text x="736" y="197" font-size="25" fill="#365d83">SAT</text><path d="M25 220h770" stroke="#ad806a" opacity=".45" stroke-width="1.6"/><path d="M25 296h770" stroke="#ad806a" opacity=".45" stroke-width="1.6"/><path d="M25 372h770" stroke="#ad806a" opacity=".45" stroke-width="1.6"/><path d="M25 448h770" stroke="#ad806a" opacity=".45" stroke-width="1.6"/><path d="M25 524h770" stroke="#ad806a" opacity=".45" stroke-width="1.6"/><text x="518" y="268" font-size="36" fill="#302626">1</text><text x="627" y="268" font-size="36" fill="#302626">2</text><text x="736" y="268" font-size="36" fill="#365b80">3</text><text x="82" y="344" font-size="36" fill="#983639">4</text><text x="191" y="344" font-size="36" fill="#302626">5</text><text x="300" y="344" font-size="36" fill="#302626">6</text><text x="409" y="344" font-size="36" fill="#302626">7</text><text x="518" y="344" font-size="36" fill="#302626">8</text><text x="627" y="344" font-size="36" fill="#302626">9</text><text x="736" y="344" font-size="36" fill="#365b80">10</text><text x="82" y="420" font-size="36" fill="#983639">11</text><text x="191" y="420" font-size="36" fill="#302626">12</text><text x="300" y="420" font-size="36" fill="#302626">13</text><text x="409" y="420" font-size="36" fill="#302626">14</text><text x="518" y="420" font-size="36" fill="#302626">15</text><text x="627" y="420" font-size="36" fill="#302626">16</text><text x="736" y="420" font-size="36" fill="#365b80">17</text><text x="82" y="475" font-size="32" fill="#983639">18</text><ellipse cx="82" cy="463" rx="26" ry="18" fill="none" stroke="#a14443" stroke-width="3"/><text x="82" y="508" fill="#9a2c37" font-size="28">민지!</text><text x="191" y="496" font-size="36" fill="#302626">19</text><text x="300" y="496" font-size="36" fill="#302626">20</text><text x="409" y="496" font-size="36" fill="#302626">21</text><text x="518" y="496" font-size="36" fill="#302626">22</text><text x="627" y="496" font-size="36" fill="#302626">23</text><text x="736" y="496" font-size="36" fill="#365b80">24</text><text x="82" y="572" font-size="36" fill="#983639">25</text><text x="191" y="572" font-size="36" fill="#302626">26</text><text x="300" y="572" font-size="36" fill="#302626">27</text><text x="409" y="572" font-size="36" fill="#302626">28</text><text x="518" y="572" font-size="36" fill="#302626">29</text><text x="627" y="572" font-size="36" fill="#302626">30</text><text x="736" y="572" font-size="36" fill="#365b80">31</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="620" viewBox="0 0 820 620">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffebd4"/>
+      <stop offset="1" stop-color="#f7d7c0"/>
+    </linearGradient>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <mask id="blend" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="620">
+      <rect x="5" y="5" width="810" height="610" fill="white" filter="url(#edge)"/>
+    </mask>
+  </defs>
+  <rect width="820" height="620" fill="url(#paper)" mask="url(#blend)"/>
+  <text x="410" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-style="italic" fill="#17110e">December 2016</text>
+  <g text-anchor="middle" font-family="Arial, Malgun Gothic, sans-serif" fill="#211711" font-weight="700">
+    <text y="167" font-size="34">
+      <tspan x="76" fill="#bc2525">SUN</tspan><tspan x="187">MON</tspan><tspan x="298">TUE</tspan><tspan x="409">WED</tspan><tspan x="520">THU</tspan><tspan x="631">FRI</tspan><tspan x="742" fill="#17478b">SAT</tspan>
+    </text>
+    <g font-size="47">
+      <text y="235"><tspan x="520">1</tspan><tspan x="631">2</tspan><tspan x="742" fill="#17478b">3</tspan></text>
+      <text y="307"><tspan x="76" fill="#bc2525">4</tspan><tspan x="187">5</tspan><tspan x="298">6</tspan><tspan x="409">7</tspan><tspan x="520">8</tspan><tspan x="631">9</tspan><tspan x="742" fill="#17478b">10</tspan></text>
+      <text y="379"><tspan x="76" fill="#bc2525">11</tspan><tspan x="187">12</tspan><tspan x="298">13</tspan><tspan x="409">14</tspan><tspan x="520">15</tspan><tspan x="631">16</tspan><tspan x="742" fill="#17478b">17</tspan></text>
+      <text y="451"><tspan x="76" fill="#bc2525">18</tspan><tspan x="187">19</tspan><tspan x="298">20</tspan><tspan x="409">21</tspan><tspan x="520">22</tspan><tspan x="631">23</tspan><tspan x="742" fill="#17478b">24</tspan></text>
+      <text y="559"><tspan x="76" fill="#bc2525">25</tspan><tspan x="187">26</tspan><tspan x="298">27</tspan><tspan x="409">28</tspan><tspan x="520">29</tspan><tspan x="631">30</tspan><tspan x="742" fill="#17478b">31</tspan></text>
+    </g>
+    <ellipse cx="76" cy="435" rx="43" ry="40" fill="none" stroke="#bc2525" stroke-width="4"/>
+    <text x="76" y="508" font-size="26" letter-spacing="-1" fill="#852418">민지랑 약속!</text>
+  </g>
+</svg>
