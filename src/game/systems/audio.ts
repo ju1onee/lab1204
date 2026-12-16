@@ -3,6 +3,7 @@ import { music } from '../data/assets';
 export class AudioManager {
   private base = new Audio();
   private effect = new Audio();
+  private dramaQuestion?: HTMLAudioElement;
   private dramaVideo?: HTMLVideoElement;
   private dramaMode = false;
   private videoGain = 1;
@@ -33,7 +34,10 @@ export class AudioManager {
     if (this.dramaVideo) this.dramaVideo.muted = !enabled;
     if (!enabled) {
       this.base.pause();
+      this.dramaQuestion?.pause();
       this.stopEffect();
+    } else if (this.dramaQuestion) {
+      this.play(this.dramaQuestion);
     } else if (!this.dramaMode) this.play(this.base);
   }
 
@@ -41,7 +45,20 @@ export class AudioManager {
     this.volume = volume;
     if (!this.ramp) this.base.volume = volume * .72;
     this.effect.volume = volume;
+    if (this.dramaQuestion) this.dramaQuestion.volume = volume;
     if (this.dramaVideo) this.dramaVideo.volume = volume * this.videoGain;
+  }
+
+  playDramaQuestion(track: HTMLAudioElement) {
+    this.setDramaMode(true);
+    this.dramaQuestion = track;
+    track.volume = this.volume;
+    this.play(track);
+  }
+
+  pauseDramaQuestion(track: HTMLAudioElement) {
+    track.pause();
+    if (this.dramaQuestion === track) this.dramaQuestion = undefined;
   }
 
   setDramaVideo(video: HTMLVideoElement) {

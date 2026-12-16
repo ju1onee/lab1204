@@ -71,18 +71,21 @@ function Round({
   const deadline = useRef(0);
   const fields = useRef<(HTMLInputElement | null)[]>([]);
   const composition = useRef(false);
+  const questionAudio = useRef<HTMLAudioElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const skipStart = useRef<number | undefined>(undefined);
   const showHint = remaining <= questionDurationMs - hintDelayMs;
 
   useEffect(() => {
     if (!active || stage !== 'question') return;
+    const track = questionAudio.current;
     if (!timeLeft.current) {
       timeLeft.current = questionDurationMs;
       setRemaining(questionDurationMs);
     }
     if (video.current?.readyState) video.current.currentTime = 0;
     deadline.current = performance.now() + timeLeft.current;
+    if (track) audio.playDramaQuestion(track);
     fields.current[0]?.focus({ preventScroll: true });
     const timer = window.setInterval(() => {
       timeLeft.current = Math.max(0, deadline.current - performance.now());
@@ -93,10 +96,11 @@ function Round({
       }
     }, 45);
     return () => {
+      if (track) audio.pauseDramaQuestion(track);
       timeLeft.current = Math.max(0, deadline.current - performance.now());
       clearInterval(timer);
     };
-  }, [active, stage, grade]);
+  }, [active, stage, grade, audio]);
 
   useEffect(() => {
     if (!active || stage !== 'feedback') return;
@@ -190,6 +194,7 @@ function Round({
 
   return (
     <section className="drama-screen">
+      {stage === 'question' && <audio ref={questionAudio} src={asset(quiz.audio)} preload="auto" />}
       <video
         ref={video}
         className="drama-clip"

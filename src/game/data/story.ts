@@ -99,6 +99,7 @@ export const questions = [
     line: '사과할까요, ____할까요?',
     blanks: ['고백'],
     image: 'drama1',
+    audio: 'dramaAudio1',
     video: 'dramaConfess',
   },
   {
@@ -106,6 +107,7 @@ export const questions = [
     line: '의사면 남친 없겠네요? ____.\n군인이면 여친 없겠네요? ____.',
     blanks: ['바빠서', '빡세서'],
     image: 'drama2',
+    audio: 'dramaAudio2',
     video: 'dramaBusy',
   },
   {
@@ -113,6 +115,7 @@ export const questions = [
     line: '날이 좋아서, 날이 좋지 않아서, 날이 ____.\n____.',
     blanks: ['적당해서', '모든 날이 좋았다'],
     image: 'drama4',
+    audio: 'dramaAudio4',
     video: 'dramaEveryDay',
   },
   {
@@ -120,6 +123,7 @@ export const questions = [
     line: '저 시집갈게요 아저씨한테.\n전 암만 생각해도 아저씨가 도깨비 맞는 것 같거든요.\n____.',
     blanks: ['사랑해요'],
     image: 'drama5',
+    audio: 'dramaAudio5',
     video: 'dramaLove',
   },
 ] as const satisfies readonly {
@@ -127,6 +131,7 @@ export const questions = [
   line: string;
   blanks: readonly string[];
   image: Asset;
+  audio: Asset;
   video: Asset;
 }[];
 
