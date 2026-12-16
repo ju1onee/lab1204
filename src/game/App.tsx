@@ -287,7 +287,7 @@ export function App() {
   }, [scene, active, audio]);
   useEffect(() => {
     function navigateWithKeyboard(event: KeyboardEvent) {
-      if ((event.key !== 'Enter' && event.key !== 'ArrowLeft') || !active || event.defaultPrevented || event.repeat || event.isComposing ||
+      if ((event.key !== 'Enter' && event.key !== 'ArrowLeft') || !active || event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const target = event.target;
       if (target instanceof Element && target.closest('[role="dialog"],[contenteditable],select,input[type="range"]')) return;

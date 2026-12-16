@@ -9,7 +9,7 @@ export async function createTracker(mode: 'VIDEO' | 'IMAGE'): Promise<FaceLandma
   return FaceLandmarker.createFromOptions(vision, {
     baseOptions: { modelAssetPath: mediaRoot + 'vision/face_landmarker.task', delegate: 'CPU' },
     runningMode: mode,
-    numFaces: 1,
+    numFaces: 4,
   });
 }
 

@@ -12,7 +12,7 @@
     "file": "street.webp"
   },
   "streetPhone": {
-    "source": "트로/전환 배경2_핸드폰(수정).png",
+    "source": "에셋/전환 배경2_핸드폰_화질 수정.png",
     "file": "streetPhone.webp"
   },
   "bus": {
@@ -20,7 +20,7 @@
     "file": "bus.webp"
   },
   "busPhone": {
-    "source": "트로/전환 배경3_버스 핸드폰(수정).png",
+    "source": "에셋/전환배경4_버스핸드폰_화질수정.png",
     "file": "busPhone.webp"
   },
   "living": {
@@ -292,15 +292,15 @@
     "file": "introDecember.webp"
   },
   "introDay": {
-    "source": "트로/인트로 배경1_2026년 방(낮).png",
+    "source": "에셋/인트로 배경1_2026년 방(낮).png",
     "file": "introDay.webp"
   },
   "pastRoomFemale": {
-    "source": "트로/인트로 배경2_2016년 방(여).png",
+    "source": "에셋/인트로 배경2_2016년 방(여)_수정본.png",
     "file": "pastRoomFemale.webp"
   },
   "pastRoomMale": {
-    "source": "트로/인트로 배경2_2016년 방(남).png",
+    "source": "에셋/인트로 배경2_2016년 방(남)_컴싸 수정.png",
     "file": "pastRoomMale.webp"
   },
   "pastDecember": {

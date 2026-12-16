@@ -1,6 +1,6 @@
 import { friendPosts } from '../src/game/data/story.ts';
 import {
-  interactionBodyLimit, interactionsPath, parseInteraction, parsePost, postBodyLimit, timelinePath, viewerPattern,
+  interactionBodyLimit, interactionsPath, parseInteraction, parsePost, postBodyLimit, sharedPostLimit, timelinePath, viewerPattern,
 } from '../src/game/data/timeline.ts';
 
 const friendIds = new Set(friendPosts.map(({ id }) => id));
@@ -67,8 +67,8 @@ function activityByPost(ids, likes, comments) {
 
 async function listTimeline(db, viewer) {
   const { results: posts } = await db.prepare(
-    'SELECT id, name, text, photo FROM timeline_posts WHERE shared = 1 ORDER BY seq DESC LIMIT 12',
-  ).all();
+    'SELECT id, name, text, photo FROM timeline_posts WHERE shared = 1 ORDER BY seq DESC LIMIT ?',
+  ).bind(sharedPostLimit).all();
   if (!viewer || !viewerPattern.test(viewer)) return posts;
   const ids = [...friendIds, ...posts.map(post => post.id)];
   const [likes, comments] = await db.batch(activityQueries(db, ids, viewer));
@@ -80,7 +80,7 @@ async function publish(db, post) {
     db.prepare('INSERT INTO timeline_posts (id, shared, name, text, photo) VALUES (?, 1, ?, ?, ?)')
       .bind(post.id, post.name, post.text, post.photo),
     db.prepare(`DELETE FROM timeline_posts WHERE shared = 1 AND seq NOT IN
-      (SELECT seq FROM timeline_posts WHERE shared = 1 ORDER BY seq DESC LIMIT 50)`),
+      (SELECT seq FROM timeline_posts WHERE shared = 1 ORDER BY seq DESC LIMIT ?)`).bind(sharedPostLimit),
   ]);
 }
 

@@ -3,13 +3,14 @@ import { Background, PhoneControl } from '../components/common';
 import { asset } from '../data/assets';
 import { box, layout, WORLD_HEIGHT, WORLD_WIDTH } from '../data/layout';
 import { friendPosts, reactions, suggestions } from '../data/story';
-import { interactionsPath, timelinePath, viewerPattern } from '../data/timeline';
+import { interactionsPath, sharedPostLimit, timelinePath, viewerPattern } from '../data/timeline';
 
 export type Comment = { id?: string; name: string; text: string };
 type Engagement = { likes: number; liked: boolean; comments: Comment[] };
 type Reaction = { liked: boolean } | { text: string };
 export type SocialRecord = {
   text: string; likes: number; comments: Comment[]; postedAt?: number; sharedId?: string;
+  sharedPhoto?: string;
   privateActivity?: Engagement;
 };
 type TimelinePost = { id: string; name: string; text: string; photo: string };
@@ -181,6 +182,7 @@ export function Facebook({
 }) {
   const [writing, setWriting] = useState(false);
   const [draft, setDraft] = useState('');
+  const [attachPhoto, setAttachPhoto] = useState(false);
   const [viewer] = useState(viewerId);
   const [timeline, setTimeline] = useState<TimelinePost[]>([]);
   const [feedError, setFeedError] = useState(false);
@@ -216,7 +218,10 @@ export function Facebook({
         if (load.signal.aborted) return;
         if (!Array.isArray(records.posts)) throw new Error('뉴스피드 형식이 올바르지 않아요.');
         setFeedError(false);
-        setTimeline(records.posts);
+        setTimeline((current) => {
+          const published = new Set(current.map(({ id }) => id));
+          return [...current, ...records.posts.filter(({ id }) => !published.has(id))].slice(0, sharedPostLimit);
+        });
         setInteractions((current) => ({
           ...records.interactions,
           ...Object.fromEntries(Object.entries(current).filter(([id]) => updatedInteractions.current.has(id))),
@@ -256,8 +261,12 @@ export function Facebook({
     };
   }
 
-  function finishPost(text: string, sharedId?: string) {
-    update({ text, likes: 0, comments: [], postedAt: Date.now(), sharedId, privateActivity: undefined });
+  function finishPost(text: string, shared?: TimelinePost) {
+    update({
+      text, likes: 0, comments: [], postedAt: Date.now(),
+      sharedId: shared?.id, sharedPhoto: shared?.photo, privateActivity: undefined,
+    });
+    setAttachPhoto(false);
     setWriting(false);
     feed.current?.scrollTo(0, 0);
   }
@@ -275,7 +284,7 @@ export function Facebook({
     setPending(true);
     setNotice('');
     try {
-      const attachment = await compactPhoto(photo);
+      const attachment = attachPhoto ? await compactPhoto(photo) : '';
       if (attempt.signal.aborted) return;
       const response = await fetch(timelineUrl, {
         method: 'POST',
@@ -285,7 +294,10 @@ export function Facebook({
       });
       if (!response.ok) throw new Error('게시 실패');
       const record = (await response.json()) as TimelinePost;
-      if (!attempt.signal.aborted) finishPost(text, record.id);
+      if (!attempt.signal.aborted) {
+        setTimeline((current) => [record, ...current.filter(({ id }) => id !== record.id)].slice(0, sharedPostLimit));
+        finishPost(text, record);
+      }
     } catch {
       if (!attempt.signal.aborted)
         setNotice('타임라인에 연결하지 못했어요. 다시 시도하거나 이번 플레이에만 남겨 보세요.');
@@ -349,38 +361,36 @@ export function Facebook({
           )}
         </header>
         <div className="fb-scroll" ref={feed}>
-          {feedError && <p className="feed-error" role="status">공유 게시물을 불러오지 못했어요.</p>}
           {post.text && (
             <div className="new-post">
               <FeedPost
                 name={name}
                 text={post.text}
                 time="방금 전"
-                image={photo}
+                image={post.sharedId ? post.sharedPhoto : photo}
                 baseLikes={post.likes}
                 baseComments={post.comments}
                 {...engagement(post.sharedId)}
               />
             </div>
           )}
-          {timeline
-            .filter((record) => record.id !== post.sharedId)
-            .map((record) => (
-              <FeedPost
-                key={record.id}
-                name={record.name}
-                text={record.text}
-                image={record.photo || undefined}
-                time="지난 플레이"
-                {...engagement(record.id)}
-              />
-            ))}
           {friendPosts.map((friend, index) => (
             <FeedPost
               key={friend.id}
               {...friend}
               {...engagement(friend.id)}
               avatar={index < 2 ? asset(index === 0 ? 'style1' : 'style3') : undefined}
+            />
+          ))}
+          {feedError && <p className="feed-error" role="status">공유 게시물을 불러오지 못했어요.</p>}
+          {timeline.filter(({ id }) => id !== post.sharedId).map((record) => (
+            <FeedPost
+              key={record.id}
+              name={record.name}
+              text={record.text}
+              image={record.photo || undefined}
+              time="지난 플레이"
+              {...engagement(record.id)}
             />
           ))}
         </div>
@@ -397,8 +407,7 @@ export function Facebook({
           >
             <h2>게시글 작성</h2>
             <p className="compose-note">
-              오늘 있었던 일을 한 줄 남겨 보세요. 타임라인에 게시하면 다음 플레이어도 글과 사진을 볼 수
-              있어요.
+              오늘 있었던 일을 한 줄 남겨 보세요. 타임라인에 게시한 내용은 다음 플레이어도 볼 수 있어요.
             </p>
             <textarea
               autoFocus
@@ -417,9 +426,11 @@ export function Facebook({
               ))}
             </div>
             {photo && (
-              <div className="attachment">
-                <img src={photo} alt="" /> 오늘 찍은 사진
-              </div>
+              <label className="attachment">
+                <input type="checkbox" checked={attachPhoto} disabled={pending}
+                  onChange={(event) => setAttachPhoto(event.target.checked)} />
+                <img src={photo} alt="" /> 촬영 사진도 타임라인에 공개
+              </label>
             )}
             {notice && (
               <p className="compose-error" role="status">
@@ -427,7 +438,10 @@ export function Facebook({
               </p>
             )}
             <div className="actions">
-              <button className="btn" type="button" disabled={pending} onClick={() => setWriting(false)}>
+              <button className="btn" type="button" disabled={pending} onClick={() => {
+                setAttachPhoto(false);
+                setWriting(false);
+              }}>
                 취소
               </button>
               <button

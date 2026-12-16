@@ -4,7 +4,7 @@ import type { FaceLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision
 import { Background, download } from '../components/common';
 import { asset, type Asset } from '../data/assets';
 import { box, layout } from '../data/layout';
-import { createTracker, facePose, type FacePose } from '../systems/face';
+import { createTracker, facePose, type FacePoint, type FacePose } from '../systems/face';
 
 const stickers = [
   ['rabbit', '토끼', 1.34, 0.91],
@@ -41,7 +41,7 @@ function paintFrame(
   canvas: HTMLCanvasElement,
   source: HTMLVideoElement | HTMLImageElement,
   tone: Tone | undefined,
-  points: NormalizedLandmark[],
+  faces: NormalizedLandmark[][],
   manual: FacePose | undefined,
   filter: Sticker | undefined,
   sticker: HTMLImageElement | undefined,
@@ -70,8 +70,25 @@ function paintFrame(
     context.restore();
   }
 
-  const pose = points.length ? facePose(points, project) : manual;
-  if (!filter || !pose || !sticker) return false;
+  if (!filter || !sticker) return false;
+  if (!faces.length && manual) paintSticker(context, manual, project, filter, sticker, cucumber);
+  let mouthOpen = false;
+  for (const points of faces) {
+    const pose = facePose(points, project);
+    if (paintSticker(context, pose, project, filter, sticker, cucumber, points)) mouthOpen = true;
+  }
+  return mouthOpen;
+}
+
+function paintSticker(
+  context: CanvasRenderingContext2D,
+  pose: FacePose,
+  project: (point: FacePoint) => FacePoint,
+  filter: Sticker,
+  sticker: HTMLImageElement,
+  cucumber: HTMLImageElement | undefined,
+  points?: NormalizedLandmark[],
+) {
   const filterWidth = pose.width * filter[2];
   const mask = filter[0] === 'cucumber';
   const filterHeight = mask
@@ -84,11 +101,9 @@ function paintFrame(
   context.drawImage(sticker, -filterWidth / 2, -filterHeight * filter[3], filterWidth, filterHeight);
   context.restore();
 
-  const mouthOpen =
-    filter[0] === 'cucumber' &&
-    points.length > 0 &&
-    Math.abs(project(points[14]).y - project(points[13]).y) / pose.height > 0.068;
-  if (mouthOpen && cucumber) {
+  const mouthOpen = mask && Boolean(points && pose.height > 0 &&
+    Math.abs(project(points[14]).y - project(points[13]).y) / pose.height > 0.068);
+  if (mouthOpen && cucumber && points) {
     const eyeSlices = [
       { outside: 33, inside: 133, cropX: 49 },
       { outside: 263, inside: 362, cropX: 309 },
@@ -224,7 +239,7 @@ export function Camera({ finish, shot, setShot }: {
     let frame = 0;
     let lastTime = -Infinity;
     let lastVideo = -1;
-    let points: NormalizedLandmark[] = [];
+    let faces: NormalizedLandmark[][] = [];
     let seen = false;
     let opened = false;
     setHasFace(false);
@@ -243,24 +258,24 @@ export function Camera({ finish, shot, setShot }: {
         now - lastTime > 75
       ) {
         try {
-          points = tracker.current.detectForVideo(input, now).faceLandmarks[0] || [];
+          faces = tracker.current.detectForVideo(input, now).faceLandmarks;
         } catch {
-          points = [];
+          faces = [];
           tracker.current.close();
           tracker.current = undefined;
         }
         lastTime = now;
         lastVideo = input.currentTime;
       }
-      if (seen !== Boolean(points.length)) {
-        seen = Boolean(points.length);
+      if (seen !== Boolean(faces.length)) {
+        seen = Boolean(faces.length);
         setHasFace(seen);
       }
       const open = paintFrame(
         target,
         input,
         tone,
-        points,
+        faces,
         manual,
         filter,
         stickerArt.current,

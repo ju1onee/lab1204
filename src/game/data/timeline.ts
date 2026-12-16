@@ -1,5 +1,6 @@
 export const timelinePath = '/api/timeline';
 export const interactionsPath = `${timelinePath}/interactions`;
+export const sharedPostLimit = 5;
 export const viewerPattern = /^[a-f0-9]{32}$/;
 export const postBodyLimit = 638_000;
 export const interactionBodyLimit = 4_000;

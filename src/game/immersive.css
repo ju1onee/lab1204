@@ -525,11 +525,15 @@ body {
   display: flex;
   grid-area: 1 / 1;
   align-items: flex-end;
-  gap: .15em;
+  gap: .54em;
   padding-bottom: .08em;
   pointer-events: none;
 }
-.drama-letters > span {
+.drama-word {
+  display: flex;
+  gap: .15em;
+}
+.drama-word > span {
   width: .88em;
   border-bottom: 2px solid #ffd0e7;
 }
@@ -641,7 +645,23 @@ body {
   font: 700 13px/1.5 var(--game-font);
 }
 .drama-tv .drama-blank input { font-size: inherit; }
-.drama-tv .drama-letters > span { border-bottom-width: 1px; }
+.drama-tv .drama-word > span { border-bottom-width: 1px; }
+.drama-tv .drama-hint {
+  margin: 0 0 3px;
+  color: #ffd0e7;
+  font-size: 11px;
+}
+.drama-tv .drama-skip {
+  position: absolute;
+  inset: 7px 8px auto auto;
+  padding: 4px 7px;
+  border: 1px solid #fff5f980;
+  border-radius: 6px;
+  background: #211826dc;
+  color: #fff5f9;
+  font: 700 11px/1.4 var(--game-font);
+  cursor: pointer;
+}
 .drama-tv .drama-clock {
   width: min(240px, 100%);
   margin-bottom: 5px;

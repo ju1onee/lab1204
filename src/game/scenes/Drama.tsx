@@ -25,6 +25,7 @@ export function previousDrama(progress: DramaProgress): DramaProgress | undefine
 
 const feedback = { correct: '정답', wrong: '오답', timeout: '시간 초과' };
 const questionDurationMs = 30_000;
+const hintDelayMs = 15_000;
 const feedbackDurationMs = 2_000;
 const countdownSeconds = 3;
 const videoEndFadeSeconds = 1.15;
@@ -34,6 +35,10 @@ const normalize = (value: string) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
+const initials = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const initialHint = (answer: string) => answer.replace(/[가-힣]/g, (letter) =>
+  initials[Math.floor((letter.charCodeAt(0) - 0xac00) / 588)],
+);
 
 function Round({
   index,
@@ -67,6 +72,8 @@ function Round({
   const fields = useRef<(HTMLInputElement | null)[]>([]);
   const composition = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
+  const skipStart = useRef<number | undefined>(undefined);
+  const showHint = remaining <= questionDurationMs - hintDelayMs;
 
   useEffect(() => {
     if (!active || stage !== 'question') return;
@@ -118,21 +125,22 @@ function Round({
     let cancelled = false;
     if (clip.ended) clip.currentTime = 0;
     audio.setDramaVideo(clip);
-    let skipStart: number | undefined;
+    skipStart.current = undefined;
     let frame = 0;
 
     function skip(event: KeyboardEvent) {
       if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.ctrlKey ||
           event.metaKey || (event.key !== 'Enter' && event.code !== 'Space' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
-      skipStart ??= performance.now();
+      skipStart.current ??= performance.now();
     }
 
     function fade(now: number) {
       if (!clip) return;
       const naturalGain = Number.isFinite(clip.duration)
         ? Math.min(1, Math.max(0, (clip.duration - clip.currentTime) / videoEndFadeSeconds)) : 1;
-      const skipGain = skipStart === undefined ? 1 : Math.max(0, 1 - (now - skipStart) / videoSkipFadeMs);
+      const skipGain = skipStart.current === undefined ? 1
+        : Math.max(0, 1 - (now - skipStart.current) / videoSkipFadeMs);
       audio.setDramaVideoGain(clip, Math.min(naturalGain, skipGain));
       if (skipGain === 0) {
         clip.pause();
@@ -211,40 +219,51 @@ function Round({
               <progress aria-label="남은 시간" value={remaining} max={questionDurationMs} />
               <strong>{Math.ceil(remaining / 1_000)}초</strong>
             </div>
+            {showHint && (
+              <p className="drama-hint" role="status">
+                초성 힌트 {quiz.blanks.map(initialHint).join(' / ')}
+              </p>
+            )}
             <p className="drama-line">
               {lineParts.map((text, n) => {
                 const answer = quiz.blanks[n];
-                const length = answer ? Array.from(normalize(answer)).length : 0;
+                const letters = answer ? Array.from(normalize(answer)).length : 0;
                 return (
                   <Fragment key={n}>
                     {text}
                     {answer && (
-                      <span className="drama-blank" data-letter-count={length}>
+                      <span className="drama-blank">
                         <span className="drama-letters" aria-hidden="true">
-                          {Array.from({ length }, (_, i) => <span key={i} />)}
+                          {answer.trim().split(/\s+/).map((word, i) => (
+                            <span className="drama-word" key={i}>
+                              {Array.from(normalize(word), (_, n) => <span key={n} />)}
+                            </span>
+                          ))}
                         </span>
                         <input
                           type="text"
                           aria-label={`빈칸 ${n + 1}`}
                           ref={(element) => { fields.current[n] = element; }}
                           value={draft[n]}
-                          maxLength={40}
+                          maxLength={answer.length}
                           autoComplete="off"
                           onCompositionStart={() => { composition.current = true; }}
                           onCompositionEnd={() => { composition.current = false; }}
+                          onBlur={() => { composition.current = false; }}
                           onKeyDown={(event) => {
                             if (event.key !== 'Enter') return;
+                            event.preventDefault();
                             if (composition.current || event.nativeEvent.isComposing ||
-                                event.keyCode === 229 || event.repeat) {
-                              event.preventDefault();
-                            } else if (n < draft.length - 1) {
-                              event.preventDefault();
+                                event.keyCode === 229 || event.repeat) return;
+                            if (n < draft.length - 1) {
                               if (normalize(draft[n])) fields.current[n + 1]?.focus();
-                            }
+                            } else event.currentTarget.form?.requestSubmit();
                           }}
-                          onChange={(event) =>
-                            setDraft((values) => values.map((value, i) => (i === n ? event.target.value : value)))
-                          }
+                          onChange={(event) => {
+                            const input = event.currentTarget.value;
+                            if (Array.from(input.replace(/\s/g, '')).length > letters) return;
+                            setDraft((values) => values.map((value, i) => (i === n ? input : value)));
+                          }}
                         />
                       </span>
                     )}
@@ -273,6 +292,11 @@ function Round({
           <strong>다음 문제</strong>
           <span>{countdown}초</span>
         </div>
+      )}
+      {stage === 'video' && (
+        <button type="button" className="drama-skip" onClick={() => { skipStart.current ??= performance.now(); }}>
+          Enter로 영상 건너뛰기
+        </button>
       )}
       {stage === 'video' && playbackIssue && (
         <div className="drama-playback-action">
@@ -334,14 +358,15 @@ export function Drama({
       <Background art="living" />
       <div className="drama-tv" style={box(layout.television)}>
         {quiz ? (
-          <Round key={index} index={index} active={active} audio={audio} stage={stage}
+          <Round key={stage === 'question' ? `question-${index}` : index}
+            index={index} active={active} audio={audio} stage={stage}
             result={grades[index]} grade={grade} showVideo={showVideo} videoEnded={videoEnded} next={next} />
         ) : (
           <div className="drama-clear">
             <h1>오늘도 본방 사수!</h1>
             <strong className="final-score">{answers.length} / {questions.length}점</strong>
             <p>{dramaVerdict(answers.length)}</p>
-            <button className="btn primary" onClick={() => finish(answers)}>거실로 돌아가기</button>
+            <button className="btn primary" data-enter-next onClick={() => finish(answers)}>거실로 돌아가기</button>
           </div>
         )}
       </div>

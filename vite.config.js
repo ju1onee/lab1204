@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { friendPosts } from './src/game/data/story.ts';
-import { interactionBodyLimit, interactionsPath, parseInteraction, parsePost, postBodyLimit, timelinePath, viewerPattern } from './src/game/data/timeline.ts';
+import { interactionBodyLimit, interactionsPath, parseInteraction, parsePost, postBodyLimit, sharedPostLimit, timelinePath, viewerPattern } from './src/game/data/timeline.ts';
 
 const store = resolve(process.env.BACK_2016_FEED_FILE || '.local-data/timeline.json');
 const friends = new Set(friendPosts.map(({ id }) => id));
@@ -88,7 +88,7 @@ function timeline(server) {
       if (request.method === 'GET' && url.pathname === timelinePath) {
         await writes;
         const timeline = await readTimeline();
-        const posts = timeline.posts.slice(0, 12);
+        const posts = timeline.posts.slice(0, sharedPostLimit);
         const viewer = url.searchParams.get('viewer');
         if (!viewer || !viewerPattern.test(viewer)) return send(response, 200, posts);
         const ids = [...friends, ...posts.map((post) => post.id)];
@@ -113,7 +113,7 @@ function timeline(server) {
       const post = parsePost(await readJson(request, postBodyLimit), randomUUID());
       if (!post) return send(response, 400, { error: '글과 사진을 확인해 주세요.' });
       await save((data) => {
-        data.posts = [post, ...data.posts].slice(0, 50);
+        data.posts = [post, ...data.posts].slice(0, sharedPostLimit);
         const retained = new Set([...friends, ...data.posts.map((item) => item.id)]);
         data.interactions = Object.fromEntries(
           Object.entries(data.interactions).filter(([id]) => retained.has(id)),
